@@ -29,6 +29,15 @@ const controlledHardware = [
 		description: 'Provide non-contact homing feedback to the added motherboard.',
 	},
 ];
+
+const connectors = [
+	'M 275 250 H 345',
+	'M 555 250 H 600 V 170 H 635',
+	'M 555 250 H 600 V 330 H 635',
+	'M 845 170 H 890 V 105 H 925',
+	'M 845 330 H 890 V 250 H 925',
+	'M 925 395 H 890 V 330 H 845',
+];
 ---
 
 <div class="relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm lg:p-10">
@@ -38,19 +47,15 @@ const controlledHardware = [
 		preserveAspectRatio="none"
 		aria-hidden="true"
 	>
-		<path class="electronics-signal-track stroke-blue-500" d="M 275 250 H 345" />
-		<path class="electronics-signal-track stroke-blue-500" d="M 555 250 H 600 V 170 H 635" />
-		<path class="electronics-signal-track stroke-blue-500" d="M 555 250 H 600 V 330 H 635" />
-		<path class="electronics-signal-track stroke-blue-500" d="M 845 170 H 890 V 105 H 925" />
-		<path class="electronics-signal-track stroke-blue-500" d="M 845 330 H 890 V 250 H 925" />
-		<path class="electronics-signal-track stroke-blue-500" d="M 845 330 H 890 V 395 H 925" />
-
-		<path class="electronics-signal-path stroke-blue-500" d="M 275 250 H 345" />
-		<path class="electronics-signal-path stroke-blue-500" d="M 555 250 H 600 V 170 H 635" />
-		<path class="electronics-signal-path stroke-blue-500" d="M 555 250 H 600 V 330 H 635" />
-		<path class="electronics-signal-path stroke-blue-500" d="M 845 170 H 890 V 105 H 925" />
-		<path class="electronics-signal-path stroke-blue-500" d="M 845 330 H 890 V 250 H 925" />
-		<path class="electronics-feedback-path stroke-blue-500" d="M 925 395 H 890 V 330 H 845" />
+		<defs>
+			{connectors.map((path, index) => <path id={`electronics-connector-${index}`} d={path} />)}
+		</defs>
+		{connectors.map((_, index) => (
+			<use href={`#electronics-connector-${index}`} class="electronics-signal-track stroke-blue-500" />
+		))}
+		{connectors.map((_, index) => (
+			<use href={`#electronics-connector-${index}`} class:list={['stroke-blue-500', index === connectors.length - 1 ? 'electronics-feedback-path' : 'electronics-signal-path']} />
+		))}
 	</svg>
 
 	<div class="relative grid items-center gap-6 lg:grid-cols-4 lg:gap-12">
