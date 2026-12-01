@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import slicerDemo from '../assets/software/slicer_demo.mp4';
+import SlicerDemos from '../components/SlicerDemos.astro';
 import multiplanarSetup from '../assets/how_work/planes.png';
 import elbowSections from '../assets/research/paper-elbow-90-sections.png';
 import elbowToolpaths from '../assets/research/paper-elbow-90-toolpaths.png';
@@ -106,17 +106,10 @@ const workflow = [
 
 			description="An open-source slicer that brings indexed and simultaneous five-axis printing into one browser interface. Edit cutting planes and curved layers directly on your model, then preview the printer’s motion and export G-code."
 		>
-			<Fragment slot="title">Pentos Slicer makes <span class="text-primary">five-axis printing</span> accessible.</Fragment>
+			<Fragment slot="title">Pentos Slicer makes <span class="text-primary">five-axis slicing</span> accessible.</Fragment>
 		</PageIntro>
 
-		<section class="border-b border-border bg-background" aria-labelledby="slicer-demo-title">
-			<div class="mx-auto max-w-5xl px-6 pb-12 lg:pb-16">
-				<h2 id="slicer-demo-title" class="mb-5 text-center font-heading text-2xl font-semibold tracking-tight">Pentos Slicer in action</h2>
-				<video src={slicerDemo} class="aspect-video w-full rounded-xl border border-border bg-card" controls playsinline preload="metadata" aria-label="Pentos Slicer demo showing model import, cutting planes, and indexed toolpaths">
-					Your browser does not support embedded video.
-				</video>
-			</div>
-		</section>
+		<SlicerDemos />
 
 		<section id="slicing-modes" class="border-b border-border bg-muted/40" aria-labelledby="modes-title">
 			<div class="mx-auto max-w-7xl px-6 py-20">

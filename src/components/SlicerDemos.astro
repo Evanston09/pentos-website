@@ -1,0 +1,89 @@
+---
+import multiplanarDemo from '../assets/software/multiplanar-elbow.mp4';
+import nonplanarDemo from '../assets/software/nonplanar-convex-block.mp4';
+
+const demos = [
+	{
+		id: 'multiplanar',
+		label: 'Multiplanar',
+		model: '90° elbow',
+		description: 'An oblique cutting plane divides the elbow into two sections that print at different orientations.',
+		video: multiplanarDemo,
+	},
+	{
+		id: 'nonplanar',
+		label: 'Nonplanar',
+		model: 'Convex-top block',
+		description: 'A curved guide shapes the layers to follow the convex top of the block.',
+		video: nonplanarDemo,
+	},
+];
+---
+
+<section id="slicer-demos" class="border-b border-border bg-background" aria-labelledby="slicer-demo-title">
+	<div class="mx-auto max-w-5xl px-6 pb-12 lg:pb-16">
+		<h2 id="slicer-demo-title" class="mb-5 text-center font-heading text-2xl font-semibold tracking-tight">Pentos Slicer in action</h2>
+		<div role="tablist" aria-label="Slicing mode" class="mx-auto mb-4 w-fit rounded-lg border border-border bg-muted p-1" hidden>
+			{demos.map(({ id, label }) => (
+				<button
+					type="button"
+					role="tab"
+					id={`demo-${id}-tab`}
+					aria-controls={`demo-${id}-panel`}
+					class="rounded-md px-4 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground aria-selected:bg-primary aria-selected:text-primary-foreground"
+				>
+					{label}
+				</button>
+			))}
+		</div>
+		{demos.map(({ id, label, model, description, video }) => (
+			<div id={`demo-${id}-panel`} data-demo-panel class="mb-5 last:mb-0">
+				<p class="mb-3 text-center text-sm text-muted-foreground">
+					<strong class="text-foreground">{model}.</strong> {description}
+				</p>
+				<video src={video} class="aspect-8/5 w-full rounded-xl border border-border bg-card" controls playsinline preload="metadata" aria-label={`${label} slicing demo for the ${model}`}>
+					Your browser does not support embedded video.
+				</video>
+			</div>
+		))}
+	</div>
+</section>
+
+<script>
+	const section = document.querySelector('#slicer-demos')!;
+	const tabs = section.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+	const panels = section.querySelectorAll<HTMLElement>('[data-demo-panel]');
+
+	function selectTab(index: number) {
+		tabs.forEach((tab, tabIndex) => {
+			const selected = tabIndex === index;
+			tab.setAttribute('aria-selected', String(selected));
+			tab.tabIndex = selected ? 0 : -1;
+			panels[tabIndex].hidden = !selected;
+			if (!selected) panels[tabIndex].querySelector('video')?.pause();
+		});
+	}
+
+	tabs.forEach((tab, index) => {
+		panels[index].setAttribute('role', 'tabpanel');
+		panels[index].setAttribute('aria-labelledby', tab.id);
+		tab.addEventListener('click', () => selectTab(index));
+		tab.addEventListener('keydown', (event) => {
+			const navigation: Partial<Record<string, number>> = {
+				ArrowLeft: (index + tabs.length - 1) % tabs.length,
+				ArrowRight: (index + 1) % tabs.length,
+				Home: 0,
+				End: tabs.length - 1,
+			};
+			const nextIndex = navigation[event.key];
+
+			if (nextIndex === undefined) return;
+			event.preventDefault();
+			selectTab(nextIndex);
+			tabs[nextIndex].focus();
+		});
+	});
+
+	selectTab(0);
+	section.querySelector<HTMLElement>('[role="tablist"]')!.hidden = false;
+</script>
