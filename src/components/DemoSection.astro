@@ -17,6 +17,7 @@ import demoVideo from '../assets/demo.mp4';
 
 		<div class="mt-10 overflow-hidden rounded-2xl">
 			<video
+				src={demoVideo}
 				class="block aspect-video w-full transform-gpu bg-foreground"
 				autoplay
 				loop
@@ -25,7 +26,6 @@ import demoVideo from '../assets/demo.mp4';
 				preload="metadata"
 				aria-label="Pentos build platform tilting and rotating during a print"
 			>
-				<source src={demoVideo} type="video/mp4" />
 				Your browser does not support embedded video.
 			</video>
 		</div>

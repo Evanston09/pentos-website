@@ -71,6 +71,7 @@ const suppliedRows = [
 		<section class="border-b border-border bg-background" aria-label="Pentos hardware render">
 			<div class="mx-auto max-w-7xl px-6 pt-0 pb-12">
                 <video
+                    src={spinningRender}
                     class="block aspect-video w-full transform-gpu"
                     autoplay
                     loop
@@ -79,7 +80,6 @@ const suppliedRows = [
                     preload="metadata"
                     aria-label="Animated render of the Pentos five-axis hardware"
                 >
-                    <source src={spinningRender} type="video/webm" />
                     Your browser does not support embedded video.
                 </video>
 			</div>
